@@ -1,7 +1,5 @@
 {
-  "roots": [
-    "C:\\Users\\Brennen\\Desktop\\Terps Racing Folders\\Terps Racing Business Folder"
-  ],
+  "roots": [],
   "tagsFile": "tags.json",
   "customTagsFile": "custom-tags.json",
   "port": 5178

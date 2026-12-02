@@ -545,7 +545,7 @@ function TierCard({ tier, index }: { tier: Tier; index: number }) {
             top ? "tr-btn-gold" : "tr-btn-ghost"
           }`}
         >
-          Enquire
+          Inquire
         </a>
       </div>
     </Reveal>
@@ -606,7 +606,7 @@ function Tiers() {
 const INKIND = [
   {
     title: "Materials",
-    body: "Carbon fibre, composites, aluminium stock, fasteners, adhesives, consumables.",
+    body: "Carbon fiber, composites, aluminum stock, fasteners, adhesives, consumables.",
   },
   {
     title: "Components",
@@ -618,7 +618,7 @@ const INKIND = [
   },
   {
     title: "Software",
-    body: "CAD, CFD and FEA licences, data acquisition tools, shop equipment.",
+    body: "CAD, CFD and FEA licenses, data acquisition tools, shop equipment.",
   },
 ];
 
@@ -640,7 +640,7 @@ function InKind() {
             <Words
               as="h2"
               id="inkind-title"
-              text="Send parts, not cheques"
+              text="Send parts, not checks"
               delay={90}
               className="tr-h2 mt-3 text-white"
               style={{ fontSize: "clamp(1.7rem, 4vw, 2.9rem)" }}
@@ -760,7 +760,7 @@ function Partners() {
             className="mt-6 text-white/60"
             style={{ fontFamily: "var(--font-body)", fontSize: "0.88rem" }}
           >
-            A selection of the organisations backing Formula IC, Formula
+            A selection of the organizations backing Formula IC, Formula
             Electric and Baja. Full sponsor lists live on each team's page.
           </p>
         </Reveal>

@@ -20,16 +20,26 @@ import { CreditText } from "~/components/sitecredit";
 import { header2_style } from "~/siteInfo";
 import { NEWS } from "~/data/news";
 import { NewsCard } from "./news";
+import CarHistory from "~/components/carhistory";
 
 import logo from "../public/images/homePage/TR_logo.webp";
-import hero_bg from "../public/images/homePage/hero_bg.webp";
+import { motionAtLeast } from "~/components/motion";
 
-import caraousel_1 from "../public/images/homePage/carousel/IC_car_zoom_in.webp";
-import caraousel_2 from "../public/images/homePage/carousel/IC_car_zoom_in_sponsors.webp";
-import caraousel_3 from "../public/images/homePage/carousel/racing_cones_2.webp";
-import caraousel_4 from "../public/images/homePage/carousel/racing_cones_3.webp";
-import caraousel_5 from "../public/images/homePage/carousel/racing_cones.webp";
-import caraousel_6 from "../public/images/homePage/carousel/racer_head_shot.webp";
+// Hero slideshow (client request, 9/30/26): professional-camera shots of TR26,
+// largest original files first (see src/data/photo-sources.json).
+import hero_1 from "../public/images/gallery/michigan26/mis26-199.webp";
+import hero_2 from "../public/images/gallery/season26/pitt-8.webp";
+import hero_3 from "../public/images/gallery/michigan26/mis26-331.webp";
+import hero_4 from "../public/images/gallery/michigan26/mis26-337.webp";
+
+// Photo ticker: 800px thumbnails, since each tile is at most ~460px wide.
+import caraousel_1 from "../public/images/gallery/michigan26/thumbs/mis26-320.webp";
+import caraousel_2 from "../public/images/gallery/michigan26/thumbs/mis26-353.webp";
+import caraousel_3 from "../public/images/gallery/michigan26/thumbs/mis26-233.webp";
+import caraousel_4 from "../public/images/gallery/season26/thumbs/testing-102925-8.webp";
+import caraousel_5 from "../public/images/gallery/michigan26/thumbs/mis26-203.webp";
+import caraousel_6 from "../public/images/gallery/michigan26/thumbs/mis26-327.webp";
+import caraousel_7 from "../public/images/gallery/season26/thumbs/pitt-63.webp";
 
 import design_image from "../public/images/homePage/design.webp";
 import build_image from "../public/images/homePage/build.webp";
@@ -46,7 +56,68 @@ const CAROUSEL = [
   caraousel_4,
   caraousel_5,
   caraousel_6,
+  caraousel_7,
 ];
+
+const HERO_SLIDES = [
+  { src: hero_1, alt: "TR26 in the pit lane at Michigan International Speedway" },
+  { src: hero_2, alt: "TR26 at the Pittsburgh Shootout" },
+  { src: hero_3, alt: "TR26 through the cones at Michigan" },
+  { src: hero_4, alt: "TR26 turning in at Michigan" },
+];
+const HERO_SLIDE_MS = 7000;
+
+/** Cross-fading hero photos. Only the current slide and the one fading out are
+ *  in the DOM, and the fade is opacity-only, so it costs two images at most.
+ *  Holds still for reduced motion and while the tab is hidden. */
+function HeroSlides() {
+  const [cur, setCur] = useState(0);
+  const [prev, setPrev] = useState<number | null>(null);
+
+  useEffect(() => {
+    const still =
+      !motionAtLeast("standard") ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still) return;
+    const id = window.setInterval(() => {
+      if (document.hidden) return;
+      setCur((c) => {
+        setPrev(c);
+        return (c + 1) % HERO_SLIDES.length;
+      });
+    }, HERO_SLIDE_MS);
+    return () => window.clearInterval(id);
+  }, []);
+
+  // Warm the cache for the next slide so the fade never shows a blank frame.
+  useEffect(() => {
+    const img = new Image();
+    img.src = HERO_SLIDES[(cur + 1) % HERO_SLIDES.length].src;
+  }, [cur]);
+
+  return (
+    <>
+      {prev !== null && (
+        <img
+          key={`p${prev}`}
+          src={HERO_SLIDES[prev].src}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+      )}
+      <img
+        key={`c${cur}`}
+        src={HERO_SLIDES[cur].src}
+        alt={HERO_SLIDES[cur].alt}
+        className="absolute inset-0 h-full w-full object-cover object-center"
+        style={prev !== null ? { animation: "tr-hero-fade 1.4s var(--tr-ease) both" } : undefined}
+        onAnimationEnd={() => setPrev(null)}
+        loading="eager"
+      />
+    </>
+  );
+}
 
 const ASSETS = {
   processDesign: design_image,
@@ -157,18 +228,15 @@ function Hero() {
     >
       {/* Backdrop */}
       <div className="absolute inset-0 overflow-hidden">
-        <img
-          src={hero_bg}
-          ref={targetRef as React.RefObject<HTMLImageElement>}
-          alt="Terps Racing car on track during a testing session"
+        <div
+          ref={targetRef as React.RefObject<HTMLDivElement>}
           // `tr-cam-push` is the scroll-driven replacement for the parallax
           // above: same push-in, run by the compositor instead of a scroll
-          // handler. Where the browser supports it, it wins (a CSS animation
-          // beats the inline transform `useParallax` writes); where it does
-          // not, the hook is still there doing the job.
-          className="tr-cam-push h-full w-full object-cover object-center"
-          loading="eager"
-        />
+          // handler. It sits on the wrapper so it moves every slide together.
+          className="tr-cam-push absolute inset-0"
+        >
+          <HeroSlides />
+        </div>
         <div
           className="absolute inset-0"
           style={{
@@ -485,7 +553,7 @@ const PROCESS_STEPS = [
     img: ASSETS.processTest,
     alt: "Test phase — car undergoing performance testing",
     description:
-      "Run test days to push the car to its limits, gather telemetry and tune performance. Real data from real laps drives every iteration — tufting, pressure taps, flow-visualisation and coast-down testing validate what the simulations predicted.",
+      "Run test days to push the car to its limits, gather telemetry and tune performance. Real data from real laps drives every iteration — tufting, pressure taps, flow-visualization and coast-down testing validate what the simulations predicted.",
   },
   {
     word: "Race",
@@ -679,7 +747,7 @@ const TEAMS = [
     to: "/ic",
     img: ASSETS.teamIC,
     alt: "Terps Racing Formula IC car on track",
-    desc: "A top-class team with a thoroughly validated aerodynamic package and a lightweight, high-strength carbon fibre composite chassis.",
+    desc: "A top-class team with a thoroughly validated aerodynamic package and a lightweight, high-strength carbon fiber composite chassis.",
     accent: "#e21833",
     tag: "Combustion",
   },
@@ -1027,6 +1095,7 @@ export default function Home() {
           duration={40}
         />
         <History />
+        <CarHistory />
         <InTheNews />
         <Seam />
         <SponsorBand />

@@ -28,7 +28,7 @@ const INNOVATIONS = [
   {
     tag: "Sustainability",
     title: "Simulate first. Build once.",
-    body: "FEA validates the structure and CFD replaces wind-tunnel prototyping. 3D printing is for fit-checks only, aluminium stock is reclaimed, and the shop runs a zero single-use tooling policy.",
+    body: "FEA validates the structure and CFD replaces wind-tunnel prototyping. 3D printing is for fit-checks only, aluminum stock is reclaimed, and the shop runs a zero single-use tooling policy.",
   },
   {
     tag: "Outreach",
@@ -48,7 +48,7 @@ const AERO_QA = [
   },
   {
     q: "How do the wings actuate?",
-    a: "High-torque waterproof servos are hidden completely inside the main wing elements so they don't disturb the airflow. They drive custom waterjet-cut aluminium linkages whose slots convert rotation into a linear push-pull, snapping the flaps open or closed in a fraction of a second.",
+    a: "High-torque waterproof servos are hidden completely inside the main wing elements so they don't disturb the airflow. They drive custom waterjet-cut aluminum linkages whose slots convert rotation into a linear push-pull, snapping the flaps open or closed in a fraction of a second.",
   },
   {
     q: "Is this like DRS in Formula 1?",
@@ -56,7 +56,7 @@ const AERO_QA = [
   },
   {
     q: "Doesn't it add mass?",
-    a: "The servos, linkages and electronics add 0.9 kg. Cutting drag by 49% on the straights crushes that penalty — and rigorous light-weighting made the whole TR25 carbon fibre package 23% lighter than TR24's static design.",
+    a: "The servos, linkages and electronics add 0.9 kg. Cutting drag by 49% on the straights crushes that penalty — and rigorous light-weighting made the whole TR25 carbon fiber package 23% lighter than TR24's static design.",
   },
   {
     q: "What happens if it fails mid-lap?",

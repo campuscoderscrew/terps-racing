@@ -16,13 +16,28 @@ Press Ctrl+C in the terminal to stop it. Nothing is lost when you stop.
 
 ## Which folder it tags
 
-`tagger.config.json` → `"roots"`. It points at the Terps Racing Business Folder on the Desktop. Add more
-folders to the list, like the Media downloads, and they all go into the same `tags.json`. To try a
-different folder for a single run, pass it as an argument:
+**New to this? Follow [TAGGING-GUIDE.md](../../TAGGING-GUIDE.md) in the repo root.**
+
+The photos are never in the repo. Each person downloads the Drive **Pictures/Videos** folder and
+says where it is in `tagger.local.json` (git-ignored; copy `tagger.local.example.json`):
+
+```json
+{ "roots": [ { "path": "C:/Users/you/Documents/Pictures-Videos", "name": "Pictures-Videos" } ] }
+```
+
+`name` is what tags are saved under (`Pictures-Videos/<path inside the folder>`), so everyone's tags
+match even if their folder is called something else. Keep it exactly `Pictures-Videos`.
+`roots` in `tagger.local.json` replaces the (empty) shared list in `tagger.config.json`. A plain
+string path still works; its folder name is used as the name. To try a different folder for a single
+run, pass it as an argument:
 
 ```
-node tools/image-tagger/tagger.mjs "C:\Users\Brennen\Desktop\Terps Racing Folders\Media-20260927T222324Z-1-001\Media"
+node tools/image-tagger/tagger.mjs "D:/some/other/folder"
 ```
+
+**Website photos.** Photos used on the site are curated copies in `src/public/images/`. Each one's
+original location in Pictures/Videos (and its original file size, used to rank camera quality) is
+recorded in `src/data/photo-sources.json`, so tags in `tags.json` can be matched to site photos.
 
 ## Tagging Google Drive folders (no download)
 

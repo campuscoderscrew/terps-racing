@@ -6,11 +6,12 @@ import Header from "~/components/header";
 import Reveal from "~/components/reveal";
 import Backdrop from "~/components/backdrop";
 import { motionAtLeast } from "~/components/motion";
+import PHOTO_SOURCES from "~/data/photo-sources.json";
 
 /* ============================================================================
    Gallery
 
-   Photos are organised like folders: a collection (tab) holds one or more
+   Photos are organized like folders: a collection (tab) holds one or more
    albums (sub-folders). Every photo is listed by its path under
    src/public/images/gallery, with its pixel size so the grid can reserve the
    right space before it loads and show the whole frame, never cropped.
@@ -47,9 +48,56 @@ type Album = { name: string; photos: Photo[] };
 type Collection = { name: string; cover: string; albums: Album[] };
 
 const p = (file: string, w: number, h: number, alt = ""): Photo => ({ file, w, h, alt });
+
+/* Camera-quality heuristic: a photo's ORIGINAL file size (from the Drive
+   folder, recorded in src/data/photo-sources.json) stands in for how good the
+   camera was. Professional camera shots run 3–10 MB; phone photos are far
+   smaller. Every list is shown biggest-original first, and photos with no
+   recorded size (older additions) keep their order after them. */
+const SOURCES = PHOTO_SOURCES as Record<string, { originalBytes: number; source: string }>;
+const quality = (ph: Photo) => SOURCES[ph.file]?.originalBytes ?? 0;
+const byQuality = (list: Photo[]) =>
+  list
+    .map((ph, i) => [ph, i] as const)
+    .sort((a, b) => quality(b[0]) - quality(a[0]) || a[1] - b[1])
+    .map(([ph]) => ph);
 const track = (n: string) => p(`track/track_${n}.webp`, 1825, 1217, "Terps Racing car on track at competition");
 
 const COLLECTIONS: Collection[] = [
+  {
+    name: "Michigan 2026",
+    cover: "michigan26/mis26-331.webp",
+    albums: [
+      {
+        name: "On track",
+        photos: [
+          p("michigan26/mis26-199.webp", 2400, 1601, "TR26 in the pit lane at Michigan International Speedway, seen from above"),
+          p("michigan26/mis26-256.webp", 1601, 2400, "TR26 passes the grandstands at Michigan, framed by a window"),
+          p("michigan26/mis26-331.webp", 2400, 1601, "TR26 through the cones in front of the crowd at Michigan"),
+          p("michigan26/mis26-196.webp", 1920, 2400, "TR26 on the start line, a crew member beside it"),
+          p("michigan26/mis26-337.webp", 2400, 1601, "TR26 turning in at Michigan"),
+          p("michigan26/mis26-203.webp", 2400, 1601, "TR26 heading down the pit lane"),
+          p("michigan26/mis26-320.webp", 2400, 1601, "TR26 on the endurance course"),
+          p("michigan26/mis26-327.webp", 2400, 1601, "Teammates watch TR26 on the endurance course"),
+          p("michigan26/mis26-233.webp", 2400, 1601, "TR26 in the skidpad"),
+        ],
+      },
+      {
+        name: "Tech & design",
+        photos: [
+          p("michigan26/mis26-145.webp", 1601, 2400, "TR26's rear wing and sponsor decals at tech inspection"),
+          p("michigan26/mis26-120.webp", 1601, 2400, "Design judges review the TR26 chassis board"),
+        ],
+      },
+      {
+        name: "The team",
+        photos: [
+          p("michigan26/mis26-382.webp", 2400, 1601, "Team members with TR26 under the Michigan International Speedway sign"),
+          p("michigan26/mis26-353.webp", 2400, 1601, "The team walks TR26 through the paddock at Michigan"),
+        ],
+      },
+    ],
+  },
   {
     name: "2026 Season",
     cover: "season26/loop_17.webp",
@@ -72,6 +120,9 @@ const COLLECTIONS: Collection[] = [
       {
         name: "Pitt Shootout",
         photos: [
+          p("season26/pitt-63.webp", 1601, 2400, "The Terps Racing paddock at the Pittsburgh Shootout"),
+          p("season26/pitt-8.webp", 2400, 1601, "TR26 at the Pittsburgh Shootout"),
+          p("season26/pitt-48.webp", 1601, 2400, "A team member carries a wheel past TR26's Fear the Turtle wing"),
           p("season26/pitt_4676.webp", 1600, 1200, "TR26 on corner-weight scales at the Pittsburgh Shootout"),
           p("season26/pitt_4675.webp", 1600, 1200, "TR26 in the paddock at the Pittsburgh Shootout"),
           p("season26/pitt_4667.webp", 1600, 1200, "The paddock at the Pittsburgh Shootout"),
@@ -80,8 +131,28 @@ const COLLECTIONS: Collection[] = [
         ],
       },
       {
+        name: "In the shop",
+        photos: [
+          p("season26/shop-1-11.webp", 1920, 2400, "A team member works on the car in the shop"),
+          p("season26/shop-2-8.webp", 1920, 2400, "Team members around the layup table in the composites room"),
+          p("season26/shop-2-4.webp", 1920, 2400, "Fitting a carbon part to the car"),
+          p("season26/shop-1-2.webp", 1920, 2400, "Laying up carbon fiber in the composites room"),
+          p("season26/shop-2-11.webp", 1601, 2400, "Trimming a part in the composites room"),
+          p("season26/shop-2-1.webp", 1920, 2400, "A driver in the cockpit during a seat fit"),
+        ],
+      },
+      {
         name: "Testing",
         photos: [
+          p("season26/testing-102925-8.webp", 2400, 1601, "Car #56 at a night test, driver waving from the cockpit"),
+          p("season26/testing-1029-15.webp", 2400, 1800, "Car #56 on a wet night test on campus"),
+          p("season26/testing-102925-33.webp", 2400, 1800, "Car #56 at speed on a wet night"),
+          p("season26/testing-fall-67.webp", 2400, 1601, "Car #56 on an autumn test day"),
+          p("season26/testing-fall-50.webp", 2400, 1601, "Car #56 in an empty lot on an autumn test day"),
+          p("season26/testing-28.webp", 2400, 2400, "Car #56 at speed during night testing"),
+          p("season26/testing-13.webp", 2400, 2400, "Car #56 at night testing"),
+          p("season26/testing-20.webp", 2400, 2400, "Car #56 under the lights"),
+          p("season26/testing-day2-29.webp", 2400, 2400, "Car #56 through the cones at night"),
           p("season26/testing_fall59.webp", 1600, 1067, "Autumn test day, car at speed"),
           p("season26/testing_night.webp", 1600, 1600, "Night testing under the lights"),
           p("season26/testing_sparks.webp", 1600, 1067, "Sparks fly in the pits during a night test"),
@@ -174,15 +245,17 @@ const COLLECTIONS: Collection[] = [
 
 /** The reel at the top of the page: a few of the best frames from every collection. */
 const REEL: Photo[] = [
-  p("highlights/hl_316.webp", 2400, 1389, "Terps Racing at competition"),
+  // Professional-camera frames only (largest originals), mixed so the reel
+  // moves between track, team and shop.
+  p("michigan26/mis26-199.webp", 2400, 1601, "TR26 in the pit lane at Michigan"),
+  p("michigan26/mis26-331.webp", 2400, 1601, "TR26 at Michigan"),
+  p("michigan26/mis26-353.webp", 2400, 1601, "The team walks TR26 through the paddock"),
+  p("season26/pitt-8.webp", 2400, 1601, "TR26 at the Pittsburgh Shootout"),
+  p("season26/testing-1029-15.webp", 2400, 1800, "Night testing on campus"),
+  p("michigan26/mis26-337.webp", 2400, 1601, "TR26 turning in at Michigan"),
+  p("michigan26/mis26-382.webp", 2400, 1601, "Under the Michigan International Speedway sign"),
   p("season26/loop_17.webp", 1600, 1067, "TR26 on campus"),
-  p("season26/testing_fall59.webp", 1600, 1067, "Autumn test day"),
-  p("season26/pitt_4676.webp", 1600, 1200, "TR26 at the Pittsburgh Shootout"),
-  p("highlights/hl_14.webp", 2400, 1601, "Highlights"),
-  p("season26/testing_sparks.webp", 1600, 1067, "Night testing"),
-  p("track/track_17.webp", 2400, 1601, "On track"),
-  p("team/team_464.webp", 2400, 1601, "The team"),
-];
+]
 
 const PAGE_SIZE = 12;
 
@@ -421,9 +494,11 @@ function GalleryOpt() {
   const collection = COLLECTIONS.find((c) => c.name === collectionName)!;
   const photos = useMemo(
     () =>
-      albumName === "All"
-        ? collection.albums.flatMap((a) => a.photos)
-        : collection.albums.find((a) => a.name === albumName)?.photos ?? [],
+      byQuality(
+        albumName === "All"
+          ? collection.albums.flatMap((a) => a.photos)
+          : collection.albums.find((a) => a.name === albumName)?.photos ?? []
+      ),
     [collection, albumName]
   );
   const count = (c: Collection) => c.albums.reduce((n, a) => n + a.photos.length, 0);

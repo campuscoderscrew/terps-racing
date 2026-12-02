@@ -21,3 +21,6 @@ tools/image-tagger/*.tmp
 tools/drive/credentials.json
 tools/drive/token.json
 tools/.cache/
+
+# image tagger: each person's own folder paths (see TAGGING-GUIDE.md)
+tools/image-tagger/tagger.local.json

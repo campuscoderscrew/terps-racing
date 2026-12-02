@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import ThemeToggle from "./themetoggle";
 import MotionToggle from "./motiontoggle";
 import logo from "../public/images/homePage/TR_logo.webp";
 
@@ -141,14 +140,12 @@ export default function NavBar({
             ))}
             <li className="ml-2 flex items-center gap-1.5">
               <MotionToggle />
-              <ThemeToggle />
             </li>
           </ul>
         </nav>
 
         <div className="md:hidden flex items-center gap-2">
           <MotionToggle />
-          <ThemeToggle />
           <button
             className="relative flex flex-col justify-center items-center w-11 h-11 gap-[6px] rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-colors"
             onClick={() => setMenuOpen((o) => !o)}
