@@ -39,8 +39,8 @@
 
    1. Brand    — red and gold. Identical in both themes; a team's colours do
                  not change because someone prefers a light background.
-   2. Palette  — `--tr-ink` / `--tr-surface` / `--tr-text` and friends. These
-                 flip wholesale in the `[data-theme="light"]` block below.
+   2. Palette  — `--tr-ink` / `--tr-surface` / `--tr-text` and friends. (A light
+                 theme existed until 9/30/26; the site is now dark only.)
    3. Channels — `--tr-fg` is the *foreground* colour as bare RGB components,
                  so every hairline, grid line, scrim and gleam in this file is
                  written `rgb(var(--tr-fg) / 0.09)` instead of a literal white.
@@ -149,74 +149,16 @@
   color-scheme: dark;
 }
 
-/* ── Light palette ─────────────────────────────────────────────────────────
-   Not white-on-white: the page sits on a warm-neutral #f4f4f6 so that cards,
-   which are pure white, still read as raised surfaces. Red replaces gold as
-   the accent (gold on white is roughly 1.5:1 — unreadable), and the "gold"
-   gradient text becomes a bronze that keeps the metallic feel while passing
-   contrast. Shadows lose most of their opacity; at dark-mode strength they
-   look like soot on a light page. */
-html[data-theme="light"] {
-  --tr-fg: 16 16 22;
-  --tr-ink: #f4f4f6;
-  --tr-ink-rgb: 244 244 246;
-  --tr-surface: #ffffff;
-  --tr-surface-2: #f7f7f9;
-  --tr-text: #101016;
-  --tr-line: rgb(var(--tr-fg) / 0.13);
-  --tr-line-strong: rgb(var(--tr-fg) / 0.26);
-
-  --tr-accent: var(--tr-red-deep);
-  --tr-gold-ink: #8a6800;
-  --tr-gold-line: #c49200;
-  --tr-platinum: #55556a;
-  --tr-amber: #9c6300;
-  --tr-red-ink: #c8122a;
-  --tr-metal-platinum: #5c5c68;
-  --tr-metal-silver: #5f6672;
-  --tr-metal-bronze: #8a5420;
-  --tr-goldtext-a: #4a3200;
-  --tr-goldtext-b: #9a7400;
-  --tr-goldtext-c: #b98c00;
-
-  --tr-glass-bg: rgba(255, 255, 255, 0.78);
-  --tr-scroll-thumb: #c6c6cf;
-  --tr-scroll-thumb-hover: #a9a9b5;
-  --tr-lights-bg: #0a0a0f;
-  --tr-scan-strength: 0.05;
-  --tr-spot: 226 24 51;
-  --tr-nav-shadow: rgba(16, 16, 22, 0.18);
-  --tr-drawer-bg: rgba(252, 252, 253, 0.97);
-
-  --tr-shadow-sm: 0 1px 2px rgba(16, 16, 22, 0.08);
-  --tr-shadow-md: 0 10px 30px -14px rgba(16, 16, 22, 0.28);
-  --tr-shadow-lg: 0 28px 60px -26px rgba(16, 16, 22, 0.34);
-  --tr-glow-red: 0 0 40px -14px rgba(226, 24, 51, 0.45);
-  --tr-glow-gold: 0 0 40px -14px rgba(198, 152, 0, 0.5);
-
-  /* Tailwind's white — see the note above. On light it maps to true black
-     rather than to --tr-text, because the whole `text-white/45 … /75` ramp
-     is mixed against it: an ink of #101016 at 50% lands around 3.5:1 on this
-     ground, while pure black at 50% keeps the ramp usable. Solid body copy
-     uses --tr-text, which is the softer #101016. */
-  --color-white: #000000;
-
-  /* Half strength, and a cooler, lighter counter-light: on a pale ground the
-     navy reads as dirt rather than as shadow. */
-  --tr-bd-cool: 84 110 190;
-  --tr-bd-lift: 0.45;
-  --tr-amber-rgb: 156 99 0;
-
-  color-scheme: light;
-}
+/* Dark mode only (client decision, 9/30/26). The light palette and its
+   toggle were removed; `.tr-on-dark` / `.tr-on-light` stay because the gold
+   CTA band and sponsor logo tiles are deliberately light in dark mode. */
 
 /* ── Dark islands inside a light page ──────────────────────────────────────
    Hero sections, photo overlays and the gallery lightbox are dark whatever the
    theme, because they sit on photographs. `.tr-on-dark` reinstates the dark
    palette for that subtree so the white-on-photo text keeps working. It is a
    no-op in dark mode, which means it is always safe to add. */
-.tr-on-dark,
-html[data-theme="light"] .tr-on-dark {
+.tr-on-dark {
   --tr-fg: 255 255 255;
   --tr-ink: #08080a;
   --tr-ink-rgb: 8 8 10;
@@ -263,8 +205,7 @@ html[data-theme="light"] .tr-on-dark {
 
 /* The inverse: a section that is deliberately light in both themes (the gold
    call-to-action band, sponsor logo tiles) so black text stays black. */
-.tr-on-light,
-html[data-theme="light"] .tr-on-light {
+.tr-on-light {
   --tr-fg: 16 16 22;
   --tr-text: #101016;
   --tr-line: rgb(var(--tr-fg) / 0.13);
@@ -1306,7 +1247,7 @@ img.tr-zoom {
   to { transform: translate3d(96.74px, 0, 0); }
 }
 
-/* ── Carbon fibre weave ───────────────────────────────────────────────────── */
+/* ── Carbon fiber weave ───────────────────────────────────────────────────── */
 .tr-bd-carbon {
   background-color: var(--tr-surface);
   background-image:
@@ -2468,5 +2409,52 @@ html[data-motion="cinematic"] [data-reveal="scale"]:not(.is-revealed) {
      may wrap rather than shrink into illegibility. */
   .tr-fuel-word {
     white-space: normal;
+  }
+}
+
+/* ── IC divisions diagram ──────────────────────────────────────────────────
+   Points on the car photo (ic.tsx, SubteamsGrid). The button is a generous
+   hit area; ::before is the visible ring from the team's diagram, ::after a
+   small pulse so the points read as clickable. Sized in cqw against the
+   diagram, which is a size container. */
+.tr-div-dot {
+  width: max(28px, 2.4cqw);
+  height: max(28px, 2.4cqw);
+  background: transparent;
+  cursor: pointer;
+}
+.tr-div-dot::before,
+.tr-div-dot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(11px, 0.95cqw);
+  height: max(11px, 0.95cqw);
+  translate: -50% -50%;
+  border-radius: 9999px;
+}
+.tr-div-dot::before {
+  background: rgb(8 8 10 / 0.55);
+  border: max(2px, 0.22cqw) solid #fff;
+  box-shadow: 0 0 0 2px rgb(0 0 0 / 0.25);
+  transition: border-color 0.3s, scale 0.3s var(--tr-ease);
+}
+.tr-div-dot::after {
+  border: 2px solid var(--tr-gold);
+  animation: tr-pulse-ring 2.6s var(--tr-ease) infinite;
+}
+.tr-div-dot[data-lit]::before {
+  border-color: var(--tr-gold);
+  scale: 1.35;
+}
+
+/* Home hero slideshow: the incoming slide fades in over the outgoing one. */
+@keyframes tr-hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }

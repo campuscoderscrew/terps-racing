@@ -1,6 +1,6 @@
 # Terps Racing website — TODO
 
-Last updated: 2026-09-30, after the 9/30 client feedback from Rayan Elias.
+Last updated: 2026-12-02 (small fixes 1, 7, 8 and the IC division diagram done). Feedback from the 9/30 meeting with Rayan Elias.
 Sources: 9/23 and 9/30 client meetings. Most important first in every section.
 
 ---
@@ -9,14 +9,14 @@ Sources: 9/23 and 9/30 client meetings. Most important first in every section.
 
 ### 1. Cars through the years (home page) — top priority
 The client's #1 request. Modeled on the Virginia Tech SAE website.
-- [ ] One entry per car, every year since 1982: car name/number, year, photo, and key specs or results where known.
-- [ ] Browse by decade (1980s, 1990s, 2000s, 2010s, 2020s) as well as by year.
-- [ ] Collect historic photos and car data from the team's Google Drive, with Rayan.
+- [x] One entry per car, every year since 1982: car name/number, year, photo, and key specs or results where known. (Built 12/2: `src/data/cars.ts` + `components/carhistory.tsx`; seasons without a photo show a silhouette.)
+- [x] Browse by decade (1980s, 1990s, 2000s, 2010s, 2020s) as well as by year.
+- [ ] Collect historic photos and car data with Rayan. Drive has none before TR25; only 2026, 2025, 2024, 2018, 2012, 2008, 1987 have any facts so far. Confirm car #56 = TR25.
 
 ### 2. IC page: make it cohesive + division diagrams
 - [ ] Rework the page flow so it reads as one story; the client says it currently feels disjointed.
-- [ ] Build the division diagrams from Rayan's car diagram. Each division gets a hotspot on the car; clicking zooms into that area and opens the division.
-- [ ] Replace the divisions grid with the diagram once it's done.
+- [x] Build the division diagrams from Rayan's car diagram. Each division gets a hotspot on the car; clicking zooms into that area and opens the division.
+- [x] Replace the divisions grid with the diagram once it's done.
 
 ### 3. Photo tagging: star ratings + orientation
 Drives which photos appear where on the site.
@@ -26,12 +26,12 @@ Drives which photos appear where on the site.
 - [ ] Tag filters in the gallery, and a "report incorrect tag" option.
 
 ### 4. Gallery curation
-- [ ] Put professionally shot photos at the top of the gallery, above phone photos. Many are in Drive's `Pictures/Videos` folder and not on the site yet.
-- [ ] Add more Pitt Shootout photos. Keep the campus shoot. Testing photos can come later.
+- [x] Put professionally shot photos at the top of the gallery, above phone photos. (12/2: new Michigan 2026 collection first; every list sorted by original file size via `src/data/photo-sources.json`.)
+- [x] Add more Pitt Shootout photos. Keep the campus shoot. Testing photos can come later.
 - [ ] Main pages should show photos that represent the team; the gallery can be more varied.
 
 ### 5. Home page slideshow
-- [ ] Replace the current race car photo on the home page with a slideshow.
+- [x] Replace the current race car photo on the home page with a slideshow.
 
 ### 6. Merchandise tab
 - [ ] Add a Merchandise tab under Gallery.
@@ -65,14 +65,14 @@ The Drive folders are several GB each, too large to keep on disk.
 
 ## Small fixes and content changes
 
-1. [ ] **Fix the inaccurate ECU claim.** The IC "Electronics & controls" card says "No off-the-shelf ECU, no black boxes." The team buys an ECU and tailors it to its needs (`src/pages/ic.tsx`, `TR26_FEATURES`).
-2. [ ] **Replace the "Who We Are" photo on the IC page.** It shows the social media lead (`images/IC/tr26_campus.webp`).
+1. [x] **Fix the inaccurate ECU claim.** The IC "Electronics & controls" card says "No off-the-shelf ECU, no black boxes." The team buys an ECU and tailors it to its needs (`src/pages/ic.tsx`, `TR26_FEATURES`).
+2. [x] **Replace the "Who We Are" photo on the IC page.** It shows the social media lead (`images/IC/tr26_campus.webp`).
 3. [ ] **Replace the old car picture on the IC page.**
 4. [ ] **Swap images per Rayan's list** of file locations and replacements. Someone from TR can help.
-5. [ ] **Review the highlight reel picks.** One photo shows someone with their eyes closed (`REEL` in `src/pages/gallery.tsx`).
+5. [x] **Review the highlight reel picks.** One photo shows someone with their eyes closed (`REEL` in `src/pages/gallery.tsx`).
 6. [ ] **Remove near-duplicate shots** of the same scene from different angles in the gallery.
-7. [ ] **Remove the light/dark toggle; keep dark mode only.** It takes up space, and some image backgrounds don't switch with it. Remove `ThemeToggle` from the navbar and the light-theme overrides.
-8. [ ] **American English throughout.** Visible text to change:
+7. [x] **Remove the light/dark toggle; keep dark mode only.** It takes up space, and some image backgrounds don't switch with it. Remove `ThemeToggle` from the navbar and the light-theme overrides.
+8. [x] **American English throughout.** Visible text to change:
    - fibre → fiber (IC, home, sponsors, active aero)
    - aluminium → aluminum
    - tyres → tires

@@ -5,7 +5,7 @@ export type BackdropVariant =
   | "hud" // telemetry grid + scanlines — the Formula IC / engineering look
   | "floor" // perspective grid receding to a lit horizon
   | "speed" // diagonal streaks
-  | "carbon" // carbon fibre weave under a raking light
+  | "carbon" // carbon fiber weave under a raking light
   | "terrain" // topographic contours — Baja
   | "darkroom" // near-black with a soft key light — gallery
   | "circuit" // a track map with a lap running round it

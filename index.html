@@ -11,21 +11,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <title>Terps Racing | University of Maryland</title>
-    <!-- Apply the stored theme and motion level before first paint, so a
-         returning visitor never sees a flash of the dark palette or a frame of
-         motion they turned off. Mirrors src/components/theme.tsx + motion.tsx. -->
+    <!-- Set dark mode and the stored motion level before first paint, so a
+         returning visitor never sees a frame of motion they turned off. Mirrors src/components/theme.tsx + motion.tsx. -->
     <script>
       (function () {
         var r = document.documentElement;
-        try {
-          var t = localStorage.getItem("tr-theme") === "light" ? "light" : "dark";
-          r.setAttribute("data-theme", t);
-          r.style.colorScheme = t;
-          var m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.setAttribute("content", t === "light" ? "#f6f6f8" : "#08080a");
-        } catch (e) {
-          r.setAttribute("data-theme", "dark");
-        }
+        // Dark mode only. Clear the old light-mode choice so it can't linger.
+        r.setAttribute("data-theme", "dark");
+        r.style.colorScheme = "dark";
+        try { localStorage.removeItem("tr-theme"); } catch (e) {}
         try {
           var v = localStorage.getItem("tr-motion");
           if (v !== "cinematic" && v !== "standard" && v !== "reduced") {

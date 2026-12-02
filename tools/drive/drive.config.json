@@ -3,8 +3,8 @@
   "token": "token.json",
   "cacheMB": 400,
   "folders": {
-    "pictures": "PASTE-THE-PICTURES/VIDEOS-FOLDER-LINK-HERE",
-    "business": "PASTE-THE-BUSINESS-FOLDER-LINK-HERE",
+    "pictures": "https://drive.google.com/drive/folders/1hOpwuPMRi7XTghhSTRUftaneJw0bqTbF",
+    "business": "https://drive.google.com/drive/folders/1qizWkWm8s6Pg6eFRxVMuVPk0XD76UZGs",
     "ev": "PASTE-THE-EV-FOLDER-LINK-HERE",
     "baja": "PASTE-THE-BAJA-FOLDER-LINK-HERE"
   }

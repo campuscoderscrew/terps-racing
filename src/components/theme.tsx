@@ -1,5 +1,6 @@
 /* ============================================================================
-   Theme — light / dark switching.
+   Theme — locked to dark. The site was light/dark until 9/30/26; the client
+   chose dark only. The API stays so existing `useTheme()` callers keep working.
 
    The whole palette lives in CSS custom properties on <html>; this module only
    owns which value of `data-theme` is on that element, and remembers the
@@ -26,12 +27,9 @@ export const THEME_KEY = "tr-theme";
 
 /** Read the stored choice; anything unrecognised falls back to dark. */
 export function storedTheme(): Theme {
-  try {
-    return localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark";
-  } catch {
-    // Private mode / storage disabled — not worth failing over.
-    return "dark";
-  }
+  // Dark mode only (client decision, 9/30/26). The light palette was removed
+  // from app.css, so any stored "light" choice is ignored.
+  return "dark";
 }
 
 /** Push a theme onto <html> and keep the browser UI colour in step. */
@@ -65,7 +63,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     applyTheme(theme);
   }, [theme]);
 
-  const setTheme = useCallback((next: Theme) => {
+  const setTheme = useCallback((_next: Theme) => {
+    const next: Theme = "dark";
     setThemeState(next);
     try {
       localStorage.setItem(THEME_KEY, next);
@@ -110,7 +109,8 @@ export function useTheme(): ThemeContextValue {
 
   if (ctx) return ctx;
 
-  const setTheme = (next: Theme) => {
+  const setTheme = (_next: Theme) => {
+    const next: Theme = "dark";
     setFallback(next);
     applyTheme(next);
     try {

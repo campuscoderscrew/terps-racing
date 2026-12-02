@@ -543,7 +543,7 @@ function DynamicEvents() {
                 lineHeight: 1.75,
               }}
             >
-              Cars take on manoeuvrability, acceleration, hill climb or tractor
+              Cars take on maneuverability, acceleration, hill climb or tractor
               pull, and a special event unique to each competition.
             </p>
           </Reveal>

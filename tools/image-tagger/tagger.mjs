@@ -35,6 +35,7 @@ import { DriveClient, parseDriveId } from "../drive/googledrive.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const CONFIG_FILE = path.join(HERE, "tagger.config.json");
+const LOCAL_CONFIG_FILE = path.join(HERE, "tagger.local.json");
 
 /* ── config ─────────────────────────────────────────────────────────────── */
 
@@ -57,11 +58,27 @@ function loadConfig() {
   } catch {
     /* defaults below */
   }
+  // Per-person settings (git-ignored): where *this* computer keeps the photo
+  // folders. Its "roots" replace the shared ones, so nobody's C:\Users\… path
+  // ends up in the repo. See TAGGING-GUIDE.md.
+  try {
+    const local = JSON.parse(fs.readFileSync(LOCAL_CONFIG_FILE, "utf8"));
+    cfg = { ...cfg, ...local };
+  } catch (e) {
+    if (e.code !== "ENOENT") console.error(`Could not read ${LOCAL_CONFIG_FILE}: ${e.message}`);
+  }
   const cliRoots = process.argv.slice(2).filter((a) => !a.startsWith("--"));
   const portArg = process.argv.find((a) => a.startsWith("--port="));
   const roots = (cliRoots.length ? cliRoots : cfg.roots || []).map((r) => {
     if (typeof r === "object" && r?.drive) return { kind: "drive", id: driveId(r.drive), name: r.name };
     if (typeof r === "string" && /^drive:/i.test(r)) return { kind: "drive", id: driveId(r) };
+    // { "path": "<folder on this computer>", "name": "Pictures-Videos" }: the
+    // name is what tags are saved under, so everyone's tags line up even when
+    // their downloaded folder is called something else.
+    if (typeof r === "object" && r?.path) {
+      const abs = path.resolve(HERE, String(r.path));
+      return { kind: "local", abs, name: r.name || path.basename(abs) };
+    }
     const abs = path.resolve(HERE, String(r));
     return { kind: "local", abs, name: path.basename(abs) };
   });
@@ -78,12 +95,12 @@ function loadConfig() {
 const CFG = loadConfig();
 
 if (!CFG.roots.length) {
-  console.error("No image folder configured. Add one to tagger.config.json → \"roots\", or pass it as an argument.");
+  console.error("No photo folder set up yet. Copy tagger.local.example.json to tagger.local.json and put the path to your Pictures-Videos folder in it (see TAGGING-GUIDE.md).");
   process.exit(1);
 }
 for (const r of CFG.roots) {
   if (r.kind === "local" && (!fs.existsSync(r.abs) || !fs.statSync(r.abs).isDirectory())) {
-    console.error(`Image folder not found: ${r.abs}\nEdit "roots" in ${CONFIG_FILE}.`);
+    console.error(`Photo folder not found: ${r.abs}\nCheck the "path" in ${LOCAL_CONFIG_FILE} (see TAGGING-GUIDE.md).`);
     process.exit(1);
   }
 }

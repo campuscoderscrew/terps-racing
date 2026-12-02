@@ -5,9 +5,13 @@ import NavBar from "~/components/navbar";
 import Reveal from "~/components/reveal";
 import ActiveAero from "~/components/activeaero";
 import Backdrop, { Seam } from "~/components/backdrop";
+import { motionAtLeast } from "~/components/motion";
 
 import race_car_image from "../public/images/IC/ic_hero_night.webp";
-import tr26_campus from "../public/images/IC/tr26_campus.webp";
+// Who We Are photo: the team walking TR26 through the Michigan paddock
+// (replaces tr26_campus.webp, which showed the social media lead; 9/30/26).
+import tr26_team from "../public/images/gallery/michigan26/mis26-353.webp";
+import divisions_car from "../public/images/IC/divisions_car.webp";
 import race_schedule_car from "../public/images/IC/race_schedule_car.webp";
 import { Link } from "react-router-dom";
 
@@ -114,13 +118,13 @@ const TR26_FEATURES = [
   },
   {
     kicker: "Carbon monocoque",
-    title: "An in-house carbon-fibre chassis",
+    title: "An in-house carbon-fiber chassis",
     body: "Laid up, machined and FEA-validated by students. A lighter, stiffer platform that raises the ceiling on suspension, aero loads and driver protection.",
   },
   {
     kicker: "Electronics & controls",
-    title: "A custom electronics stack, built from scratch",
-    body: "Dual Raspberry Pi controllers on a CANBUS network run aero actuation, telemetry and a custom driver dashboard. No off-the-shelf ECU, no black boxes.",
+    title: "A custom electronics stack around a tuned ECU",
+    body: "Dual Raspberry Pi controllers on a CANBUS network run aero actuation, telemetry and a custom driver dashboard, alongside an ECU the team tunes and tailors to the car.",
   },
 ];
 
@@ -145,8 +149,8 @@ function WhoWeAre() {
         <Reveal variant="left" delay={120}>
           <figure className="tr-on-dark relative overflow-hidden rounded-2xl border border-white/[0.08]">
             <img
-              src={tr26_campus}
-              alt="TR26, car #111, parked in front of the flower-bed M on the University of Maryland campus"
+              src={tr26_team}
+              alt="The Terps Racing team walks TR26, car #111, through the paddock at FSAE Michigan 2026"
               loading="lazy"
               className="aspect-[3/2] w-full object-cover"
             />
@@ -154,7 +158,7 @@ function WhoWeAre() {
               className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/85 to-transparent px-5 pb-4 pt-10 text-white/80"
               style={{ fontFamily: "var(--font-mono)", fontSize: "0.72rem", letterSpacing: "0.14em", textTransform: "uppercase" }}
             >
-              TR26 · Car #111
+              TR26 · FSAE Michigan 2026
             </figcaption>
           </figure>
         </Reveal>
@@ -692,7 +696,7 @@ function StatsOverlay({ image }: { image: string }) {
   );
 }
 
-// ── Subteams Grid ─────────────────────────────────────────────────────────────
+// ── Divisions: the car diagram ─────────────────────────────────────────────────────────────
 
 const SUBTEAMS = [
   {
@@ -700,7 +704,7 @@ const SUBTEAMS = [
     image: Chasis,
     area: "chassis",
     description:
-      "Designs and manufactures the car's in-house carbon fibre monocoque and rear frame — the structural backbone that carries every load on the vehicle. The subteam runs structural analysis and composite design-for-manufacture, submits the Structural Equivalency Spreadsheet to SAE, and builds the moulds and jigs the chassis is laid up in.",
+      "Designs and manufactures the car's in-house carbon fiber monocoque and rear frame — the structural backbone that carries every load on the vehicle. The subteam runs structural analysis and composite design-for-manufacture, submits the Structural Equivalency Spreadsheet to SAE, and builds the molds and jigs the chassis is laid up in.",
   },
   {
     name: "Powertrain",
@@ -756,148 +760,199 @@ const SUBTEAMS = [
     image: VehicleDynamics,
     area: "dynamics",
     description:
-      "Defines how the car behaves at the limit: suspension, wheels and tyres, tuning and the mathematical validation behind them, all designed in CAD. The subteam sets the targets that chassis and testing then build and validate against.",
+      "Defines how the car behaves at the limit: suspension, wheels and tires, tuning and the mathematical validation behind them, all designed in CAD. The subteam sets the targets that chassis and testing then build and validate against.",
   },
 ];
+
+// Where each division sits on the car, traced from the team's own diagram
+// (TR_Subteams.png, Rayan, Dec 2026). Percentages of divisions_car.webp:
+// `dot` is the point on the car, `label` is the centre of its pill.
+const DIVISION_SPOTS: Record<
+  string,
+  { dot: [number, number]; label: [number, number]; short?: string }
+> = {
+  aerodynamics: { dot: [25.53, 39.54], label: [20.45, 21.48] },
+  business: { dot: [30.41, 44.54], label: [43.04, 15.0] },
+  manufacturing: { dot: [44.71, 40.97], label: [57.85, 31.57] },
+  powertrain: { dot: [33.02, 66.11], label: [10.43, 42.13] },
+  testing: { dot: [25.4, 73.24], label: [10.95, 63.43] },
+  ecs: { dot: [48.62, 56.39], label: [68.7, 47.13], short: "Ergonomics (ECS)" },
+  chassis: { dot: [39.12, 61.57], label: [31.4, 87.22] },
+  dynamics: { dot: [57.17, 59.03], label: [53.57, 87.22] },
+  electronics: { dot: [62.7, 57.31], label: [76.06, 85.74] },
+};
+
+/** How far the photo pushes in on the chosen division before its popup opens. */
+const ZOOM = 2.1;
+const ZOOM_MS = 650;
 
 function SubteamsGrid() {
   const [selectedTeam, setSelectedTeam] = useState<
     (typeof SUBTEAMS)[number] | null
   >(null);
+  // The division the camera is pushing in on (set before the popup opens).
+  const [focus, setFocus] = useState<string | null>(null);
+  const [hover, setHover] = useState<string | null>(null);
+
+  const open = (team: (typeof SUBTEAMS)[number]) => {
+    if (focus) return;
+    const still =
+      !motionAtLeast("standard") ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still) {
+      setSelectedTeam(team);
+      return;
+    }
+    setFocus(team.area);
+    window.setTimeout(() => setSelectedTeam(team), ZOOM_MS);
+  };
+
+  const close = () => {
+    setSelectedTeam(null);
+    setFocus(null);
+  };
+
+  const spot = focus ? DIVISION_SPOTS[focus] : null;
 
   return (
     <>
       <div className="tr-shell tr-section relative z-10 !py-[clamp(40px,6vw,88px)]">
         <Header text="Our Divisions" />
-
-        {/* Desktop grid */}
-        <div
-          className="hidden md:grid gap-2 w-full"
-          style={{
-            gridTemplateAreas: `
-              "chassis    powertrain    powertrain    manufacturing    manufacturing    electronics"
-              "chassis    testing       testing       testing          testing          electronics"
-              "business   testing       testing       testing          testing          ecs"
-              "business   aerodynamics  aerodynamics  dynamics         dynamics         dynamics"
-            `,
-            gridTemplateColumns: "repeat(6, 1fr)",
-            gridTemplateRows: "repeat(4, clamp(70px, 12vw, 160px))",
-          }}
+        <p
+          className="-mt-2 mb-6 text-white/60 text-sm sm:text-base"
+          style={{ fontFamily: "var(--font-body)" }}
         >
-          {SUBTEAMS.map((team) => (
-            <SubteamCell
-              key={team.name}
-              {...team}
-              onClick={() => setSelectedTeam(team)}
+          Nine divisions, one car. Pick a part of TR26 to see who builds it.
+        </p>
+
+        <div
+          className="tr-on-dark relative w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-white/[0.06] bg-tr-ink"
+          style={{ aspectRatio: "2400 / 1352", containerType: "inline-size" }}
+        >
+          {/* The stage scales toward the chosen division: one-shot transform
+              on a single element, so it costs nothing at rest. */}
+          <div
+            className="absolute inset-0 transition-transform ease-[var(--tr-ease)]"
+            style={{
+              transformOrigin: spot ? `${spot.dot[0]}% ${spot.dot[1]}%` : "50% 50%",
+              transform: spot ? `scale(${ZOOM})` : "none",
+              transitionDuration: `${ZOOM_MS}ms`,
+            }}
+          >
+            <img
+              src={divisions_car}
+              alt="TR26, car #111, at speed on track"
+              className="absolute inset-0 h-full w-full object-cover"
+              loading="lazy"
             />
-          ))}
-        </div>
-
-        {/* Mobile grid */}
-        <div className="grid md:hidden grid-cols-2 gap-2 w-full">
-          {SUBTEAMS.map((team) => (
             <div
-              key={team.name}
-              onClick={() => setSelectedTeam(team)}
-              className="tr-on-dark relative overflow-hidden rounded-lg cursor-pointer group"
-              style={{
-                height: "clamp(80px, 28vw, 160px)",
-              }}
+              className="absolute inset-0 transition-colors duration-500"
+              style={{ background: hover || focus ? "rgba(8,8,10,0.35)" : "rgba(8,8,10,0.12)" }}
+            />
+
+            {/* Leader lines, desktop only (labels are too small on phones). */}
+            <svg
+              className="pointer-events-none absolute inset-0 hidden h-full w-full md:block"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
             >
-              <img
-                src={team.image}
-                alt={team.name}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                loading="lazy"
-              />
+              {SUBTEAMS.map((team) => {
+                const s = DIVISION_SPOTS[team.area];
+                const lit = hover === team.area || focus === team.area;
+                return (
+                  <line
+                    key={team.area}
+                    x1={s.label[0]}
+                    y1={s.label[1]}
+                    x2={s.dot[0]}
+                    y2={s.dot[1]}
+                    stroke={lit ? "var(--tr-gold)" : "#fff"}
+                    strokeWidth={lit ? 3 : 2}
+                    vectorEffect="non-scaling-stroke"
+                    style={{
+                      opacity: focus && !lit ? 0 : 0.9,
+                      transition: "opacity 300ms, stroke 300ms",
+                    }}
+                  />
+                );
+              })}
+            </svg>
 
-              <div className="absolute inset-0 bg-tr-ink/40 group-hover:bg-tr-ink/20 transition-colors duration-300" />
+            {/* Points on the car. Pointer-only: the labels / chips below are
+                the keyboard and screen-reader route to the same popups. */}
+            {SUBTEAMS.map((team) => {
+              const s = DIVISION_SPOTS[team.area];
+              const lit = hover === team.area || focus === team.area;
+              return (
+                <button
+                  key={team.area}
+                  type="button"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  onClick={() => open(team)}
+                  onMouseEnter={() => setHover(team.area)}
+                  onMouseLeave={() => setHover(null)}
+                  className="tr-div-dot absolute -translate-x-1/2 -translate-y-1/2 rounded-full"
+                  data-lit={lit || undefined}
+                  style={{ left: `${s.dot[0]}%`, top: `${s.dot[1]}%` }}
+                />
+              );
+            })}
 
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span
+            {/* Labels, modeled on the team's diagram. */}
+            {SUBTEAMS.map((team) => {
+              const s = DIVISION_SPOTS[team.area];
+              const lit = hover === team.area || focus === team.area;
+              return (
+                <button
+                  key={team.area}
+                  type="button"
+                  onClick={() => open(team)}
+                  onMouseEnter={() => setHover(team.area)}
+                  onMouseLeave={() => setHover(null)}
+                  onFocus={() => setHover(team.area)}
+                  onBlur={() => setHover(null)}
+                  className="absolute hidden -translate-x-1/2 -translate-y-1/2 items-center justify-center whitespace-nowrap rounded-full font-bold text-white shadow-[0_6px_24px_rgba(0,0,0,0.45)] transition-[background-color,opacity,box-shadow] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tr-gold md:flex"
                   style={{
-                    fontFamily: "var(--font-display)",
-                    fontWeight: 900,
-                    fontStyle: "italic",
-                    fontSize: "clamp(0.9rem, 4vw, 1.4rem)",
-                    color: "white",
-                    textShadow: "2px 2px 8px rgba(0,0,0,0.9)",
-                    letterSpacing: "-0.02em",
+                    left: `${s.label[0]}%`,
+                    top: `${s.label[1]}%`,
+                    width: "15.6%",
+                    height: "9.6%",
+                    fontSize: "1.32cqw",
+                    fontFamily: "var(--font-body)",
+                    background: lit ? "var(--tr-red-deep, #b3122a)" : "var(--tr-red)",
+                    opacity: focus && focus !== team.area ? 0 : 1,
                   }}
                 >
-                  {team.name}
-                </span>
-              </div>
-            </div>
-          ))}
+                  {s.short ?? team.name}
+                </button>
+              );
+            })}
+          </div>
         </div>
+
+        {/* Phones: the labels are hidden, so the divisions are chips. */}
+        <ul className="mt-4 flex flex-wrap gap-2 md:hidden">
+          {SUBTEAMS.map((team) => (
+            <li key={team.area}>
+              <button
+                type="button"
+                onClick={() => open(team)}
+                onTouchStart={() => setHover(team.area)}
+                onTouchEnd={() => setHover(null)}
+                className="rounded-full border border-white/15 bg-white/5 px-3.5 py-2 text-sm font-semibold text-white transition-colors active:bg-tr-red"
+              >
+                {DIVISION_SPOTS[team.area].short ?? team.name}
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
 
       {/*popup*/}
-      {selectedTeam && (
-        <DivisionPopup
-          team={selectedTeam}
-          onClose={() => setSelectedTeam(null)}
-        />
-      )}
+      {selectedTeam && <DivisionPopup team={selectedTeam} onClose={close} />}
     </>
-  );
-}
-
-function SubteamCell({
-  name,
-  image,
-  area,
-  onClick,
-}: {
-  name: string;
-  image: string;
-  area: string;
-  onClick: () => void;
-}) {
-  return (
-    <div
-      onClick={onClick}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onClick()}
-      className="tr-on-dark tr-headlight relative rounded-xl border border-white/[0.06] cursor-pointer group"
-      style={{ gridArea: area }}
-    >
-      <img
-        src={image}
-        alt={name}
-        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-        loading="lazy"
-      />
-
-      <div className="absolute inset-0 bg-tr-ink/45 transition-colors duration-500 group-hover:bg-tr-ink/15" />
-
-      <div className="absolute inset-0 flex items-center justify-center">
-        <span
-          className="transition-transform duration-500 ease-[var(--tr-ease)] group-hover:-translate-y-1"
-          style={{
-            fontFamily: "var(--font-display)",
-            fontWeight: 900,
-            fontStyle: "italic",
-            fontSize: "clamp(0.9rem, 2.5vw, 2rem)",
-            color: "white",
-            textShadow: "2px 2px 8px rgba(0,0,0,0.9)",
-            letterSpacing: "-0.02em",
-          }}
-        >
-          {name}
-        </span>
-      </div>
-
-      <span
-        aria-hidden="true"
-        className="absolute bottom-0 left-0 h-[3px] w-full origin-left scale-x-0 transition-transform duration-600 ease-[var(--tr-ease)] group-hover:scale-x-100"
-        style={{
-          background: "linear-gradient(90deg, var(--tr-red), var(--tr-gold))",
-        }}
-      />
-    </div>
   );
 }
 
