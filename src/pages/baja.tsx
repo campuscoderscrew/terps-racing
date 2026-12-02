@@ -13,6 +13,9 @@ import bajaHero from "../public/images/homePage/baja.webp";
 import BajaSponsorKenesto from "../public/images/baja/sponsors/Platinum/KenestoPNG.webp";
 import BajaSponsorViveLab from "../public/images/baja/sponsors/Gold/vivelab-blue-bottom-grey-slogan-SVG.svg";
 import BajaSponsorDewalt from "../public/images/baja/sponsors/Silver/dewalt-logo.webp";
+import BajaSponsor3Dconnexion from "../public/images/baja/sponsors/Silver/3dconnexion.webp";
+import BajaSponsorOSHCut from "../public/images/baja/sponsors/Silver/oshcut.webp";
+import BajaSponsorRoadRunner from "../public/images/baja/sponsors/Bronze/roadrunner.webp";
 import BajaSponsorPrecision from "../public/images/baja/sponsors/Bronze/precision.jpg.webp";
 import BajaSponsorKodiak from "../public/images/baja/sponsors/Bronze/kodiak.webp";
 import BajaSponsorGMN from "../public/images/baja/sponsors/Bronze/GMN-Logo-Stacked-Blue-Text-Transparent.webp";
@@ -636,7 +639,7 @@ function StaticEvents() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {STATIC_CARDS.map(({ img, alt, title, desc }, i) => (
             <Reveal key={title} variant="up" delay={i * 110}>
-              <article className="tr-headlight group relative flex h-full flex-col rounded-xl border border-white/[0.08] bg-white/[0.02] transition-all duration-500 ease-[var(--tr-ease)] hover:-translate-y-1.5 hover:border-white/20">
+              <article className="tr-headlight group relative flex h-full flex-col rounded-xl border border-white/[0.08] bg-white/[0.02] transition-all duration-500 ease-[var(--tr-ease)].5 hover:border-white/20">
                 <div
                   className="relative overflow-hidden"
                   style={{ aspectRatio: "4/3" }}
@@ -868,6 +871,8 @@ interface BajaSponsor {
   logo: string;
   href: string;
   logoSize?: string;
+  /** Alt text for the logo, when the sponsor asked for specific wording. */
+  alt?: string;
 }
 
 interface BajaSponsorTierData {
@@ -916,13 +921,24 @@ const BAJA_SPONSOR_TIERS: BajaSponsorTierData[] = [
     labelColor: "var(--tr-metal-silver)",
     amount: "$1,000 - $5,000",
     amountColor: "var(--tr-red-ink)",
-    desktopCols: 1,
-    boxMaxWidth: "max-w-md",
+    desktopCols: 3,
     sponsors: [
       {
         name: "DeWalt",
         logo: BajaSponsorDewalt,
         href: "http://www.dewalt.com/",
+      },
+      {
+        name: "3Dconnexion",
+        logo: BajaSponsor3Dconnexion,
+        href: "https://3dconnexion.com/us/",
+        logoSize: "max-h-10",
+      },
+      {
+        name: "OSH Cut",
+        logo: BajaSponsorOSHCut,
+        href: "https://www.oshcut.com/",
+        logoSize: "max-h-12",
       },
     ],
   },
@@ -957,6 +973,13 @@ const BAJA_SPONSOR_TIERS: BajaSponsorTierData[] = [
         logo: BajaSponsorEandD,
         href: "https://explorekensington.com/e-d-auto-care-center/",
       },
+      {
+        name: "RoadRunner Auto Transport",
+        logo: BajaSponsorRoadRunner,
+        href: "https://www.roadrunnerautotransport.com/car-shipping-calculator",
+        alt: "RoadRunner Auto Transport Car Shipping Calculator",
+        logoSize: "max-h-24",
+      },
     ],
   },
 ];
@@ -968,11 +991,11 @@ function BajaSponsorLogoCell({ sponsor }: { sponsor: BajaSponsor }) {
       target="_blank"
       rel="noopener noreferrer"
       title={sponsor.name}
-      className="flex min-h-[92px] items-center justify-center rounded-xl bg-white/95 p-4 transition-all duration-400 ease-[var(--tr-ease)] hover:-translate-y-1 hover:bg-white hover:shadow-[0_18px_40px_-20px_rgba(227,25,51,0.6)] md:min-h-[112px]"
+      className="flex min-h-[92px] items-center justify-center rounded-xl bg-white/95 p-4 transition-all duration-400 ease-[var(--tr-ease)] hover:bg-white md:min-h-[112px]"
     >
       <img
         src={sponsor.logo}
-        alt={sponsor.name}
+        alt={sponsor.alt ?? sponsor.name}
         className={`${
           sponsor.logoSize ?? "max-h-16"
         } w-full object-contain transition-transform duration-400 hover:scale-[1.03]`}

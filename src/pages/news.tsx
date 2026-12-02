@@ -17,7 +17,7 @@ export function NewsCard({ item, index = 0 }: { item: NewsItem; index?: number }
         href={item.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="tr-card group flex h-full flex-col p-6 transition-all duration-400 ease-[var(--tr-ease)] hover:-translate-y-1 hover:border-tr-gold/40"
+        className="tr-card group flex h-full flex-col p-6 transition-all duration-400 ease-[var(--tr-ease)] hover:border-tr-gold/40"
       >
         <div
           className="flex flex-wrap items-center gap-x-3 gap-y-1 text-white/50"

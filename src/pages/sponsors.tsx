@@ -484,7 +484,7 @@ function TierCard({ tier, index }: { tier: Tier; index: number }) {
       <div
         ref={ref}
         onMouseMove={onMouseMove}
-        className="tr-spotlight tr-headlight relative flex h-full flex-col border p-6 transition-all duration-500 ease-[var(--tr-ease)] hover:-translate-y-1.5"
+        className="tr-spotlight tr-headlight relative flex h-full flex-col border p-6 transition-all duration-500 ease-[var(--tr-ease)].5"
         style={{
           borderColor: top ? `${accent}66` : "rgb(var(--tr-fg) / 0.09)",
           background: top

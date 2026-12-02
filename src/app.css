@@ -12,6 +12,14 @@
    Theme tokens (Tailwind v4 @theme => also emits utilities, e.g. text-tr-gold)
    ------------------------------------------------------------------------ */
 @theme {
+  /* Squarer boxes (12/2/26): big soft corners were a large part of what made
+     the site look template-made. Every rounded-lg/xl/2xl/3xl box on the site
+     reads these, so this one block sets the corner for all of them.
+     rounded-full (buttons, chips, dots) is unaffected. */
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+  --radius-3xl: 6px;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Barlow Condensed", "Inter", sans-serif;
   --font-body: "Roboto Condensed", "Inter", sans-serif;
@@ -406,24 +414,26 @@ video {
 /* ---------------------------------------------------------------------------
    Surfaces
    ------------------------------------------------------------------------ */
+/* A plain panel: flat fill, hairline edge, small corner, no shadow and no
+   hover lift. (Was an 18px-radius gradient card with a drop shadow that rose
+   on hover; flattened 12/2/26 because it read as template-made.) */
 .tr-card {
   position: relative;
-  border-radius: 18px;
-  background: linear-gradient(180deg, var(--tr-surface-2), var(--tr-surface));
+  border-radius: 4px;
+  background: var(--tr-surface);
   border: 1px solid var(--tr-line);
-  box-shadow: var(--tr-shadow-md);
   overflow: hidden;
-  transition: transform 0.45s var(--tr-ease), box-shadow 0.45s var(--tr-ease),
-    border-color 0.45s var(--tr-ease);
+  transition: border-color 0.3s var(--tr-ease);
 }
 .tr-card:hover {
-  transform: translateY(-6px);
   border-color: var(--tr-line-strong);
-  box-shadow: var(--tr-shadow-lg);
 }
 
 /* Gradient hairline that lights up on hover */
+/* Retired 12/2/26 with the card restyle; the class is still on a few cards
+   but draws nothing. */
 .tr-card-glow::after {
+  display: none;
   content: "";
   position: absolute;
   inset: 0;
@@ -591,7 +601,7 @@ img.tr-zoom {
   width: auto;
   height: auto;
   padding: 0.7em 1.1em;
-  border-radius: 14px;
+  border-radius: 4px;
   justify-content: flex-start;
   font-family: var(--font-mono);
   font-size: 0.82rem;
@@ -1702,7 +1712,9 @@ html[data-motion="reduced"] .tr-bd-circuit .tr-lap {
 
 /* ── Headlight sweep across a card on hover ───────────────────────────────── */
 .tr-headlight { position: relative; overflow: hidden; }
+/* Retired 12/2/26: the hover sweep across boxes. Kept as a no-op. */
 .tr-headlight::before {
+  display: none;
   content: "";
   position: absolute;
   top: -60%;

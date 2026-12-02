@@ -271,22 +271,6 @@ function Hero() {
         style={{ contain: "paint" }}
       />
 
-      {/* Watermark logo */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute tr-float"
-        style={{
-          left: "50%",
-          top: "34%",
-          width: "clamp(150px, 34%, 440px)",
-          transform: "translateX(-50%)",
-          opacity: mounted ? 0.14 : 0,
-          transition: "opacity 1.6s ease 400ms",
-        }}
-      >
-        <img src={logo} alt="" className="w-full" />
-      </div>
-
       {/* Copy */}
       <div className="relative z-10 flex min-h-[100svh] flex-col justify-end pb-[clamp(72px,12vh,140px)] pt-[var(--tr-nav-h)]">
         {/* Dissolves as the hero leaves, so the shot changes rather than the

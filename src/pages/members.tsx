@@ -368,8 +368,9 @@ const CARD_IDLE = {
 
 const CARD_HOVER = {
   borderColor: GOLD,
-  transform: "translateY(-4px)",
-  boxShadow: "0 14px 36px rgba(0,0,0,0.55)",
+  // Hover only changes the edge colour: no lift or shadow (12/2/26 box restyle).
+  transform: "translateY(0)",
+  boxShadow: "none",
 };
 
 function applyCardState(el: HTMLElement, state: typeof CARD_IDLE) {
