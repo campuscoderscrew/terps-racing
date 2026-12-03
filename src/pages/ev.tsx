@@ -920,8 +920,9 @@ const CELL_IDLE = {
 const CELL_HOVER = {
   background: "#ffffff",
   borderColor: "var(--tr-gold)",
-  boxShadow: "0 18px 40px -18px rgba(255,210,0,0.55)",
-  transform: "translateY(-4px) scale(1.015)",
+  // Hover only sharpens the edge: no lift or glow (12/2/26 box restyle).
+  boxShadow: "none",
+  transform: "translateY(0) scale(1)",
 };
 
 function SponsorLogoCell({ sponsor }: { sponsor: Sponsor }) {

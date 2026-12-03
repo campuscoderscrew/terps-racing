@@ -602,7 +602,7 @@ function Season2026() {
                 aria-pressed={isActive}
                 className={`relative rounded-full border px-6 py-2 font-bold italic transition-all duration-400 ease-[var(--tr-ease)] ${
                   isActive
-                    ? "border-tr-gold bg-tr-gold/10 text-tr-gold shadow-[0_0_28px_-8px_rgba(255,210,0,0.6)]"
+                    ? "border-tr-gold bg-tr-gold/10 text-tr-gold"
                     : "border-white/10 bg-tr-surface text-white/55 hover:border-white/25 hover:text-white"
                 }`}
                 style={{
@@ -1363,7 +1363,7 @@ function SponsorLogoCell({ sponsor }: { sponsor: Sponsor }) {
       target="_blank"
       rel="noopener noreferrer"
       title={sponsor.name}
-      className="group flex min-h-[92px] items-center justify-center rounded-xl border border-white/[0.07] bg-white/[0.03] p-4 transition-all duration-400 ease-[var(--tr-ease)] hover:-translate-y-1 hover:border-tr-gold/50 hover:bg-white/[0.07] hover:shadow-[0_18px_40px_-20px_rgba(255,210,0,0.5)] md:min-h-[112px]"
+      className="group flex min-h-[92px] items-center justify-center rounded-xl border border-white/[0.07] bg-white/[0.03] p-4 transition-all duration-400 ease-[var(--tr-ease)] hover:border-tr-gold/50 hover:bg-white/[0.07] md:min-h-[112px]"
     >
       <img
         src={sponsor.logo}
