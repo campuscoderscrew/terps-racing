@@ -5,7 +5,7 @@ collegiate motorsports program. Founded in 1982, the team designs, builds and ra
 three vehicles each season: a Formula SAE combustion car, a Formula SAE Electric car,
 and a Baja SAE off-road vehicle.
 
-Built and maintained by [Campus Coders Crew](https://github.com/campuscoderscrew).
+Built and maintained by [Campus Coders Crew](https://campuscoderscrew.com).
 
 **Stack:** Vite · React 18 · TypeScript · Tailwind CSS v4 · React Router
 
@@ -23,13 +23,13 @@ comes from `base` in `vite.config.ts`.
 
 ### Scripts
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Dev server with hot reload |
-| `npm run build` | Production build into `dist/` |
-| `npm run preview` | Serve the production build locally |
-| `npm run lint` | ESLint |
-| `npm run deploy` | Build, then publish `dist/` to the `gh-pages` branch |
+| Command           | What it does                                         |
+| ----------------- | ---------------------------------------------------- |
+| `npm run dev`     | Dev server with hot reload                           |
+| `npm run build`   | Production build into `dist/`                        |
+| `npm run preview` | Serve the production build locally                   |
+| `npm run lint`    | ESLint                                               |
+| `npm run deploy`  | Build, then publish `dist/` to the `gh-pages` branch |
 
 `npm run build` also runs a `postbuild` step that copies `dist/index.html` to
 `dist/404.html`. That's what makes clean URLs work on GitHub Pages — don't remove it.
@@ -52,16 +52,16 @@ docs/
 
 ### Routes
 
-| Path | Page |
-|---|---|
-| `/` | Home |
-| `/ic` | Formula SAE (combustion) |
-| `/ev` | Formula SAE Electric |
-| `/baja` | Baja SAE |
-| `/members` | Join the team |
-| `/gallery` | Photo galleries |
-| `/sponsors` | Sponsorship tiers and partner info |
-| anything else | 404 |
+| Path          | Page                               |
+| ------------- | ---------------------------------- |
+| `/`           | Home                               |
+| `/ic`         | Formula SAE (combustion)           |
+| `/ev`         | Formula SAE Electric               |
+| `/baja`       | Baja SAE                           |
+| `/members`    | Join the team                      |
+| `/gallery`    | Photo galleries                    |
+| `/sponsors`   | Sponsorship tiers and partner info |
+| anything else | 404                                |
 
 ---
 
