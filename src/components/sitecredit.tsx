@@ -1,5 +1,5 @@
 /* Copyright + credit line shared by every page's footer. */
-const CCC_URL = "https://github.com/campuscoderscrew";
+const CCC_URL = "https://campuscoderscrew.com";
 
 export function CreditText({ className = "" }: { className?: string }) {
   return (
@@ -23,7 +23,10 @@ export function CreditText({ className = "" }: { className?: string }) {
 /** A slim footer bar for pages that don't have a footer of their own. */
 export default function SiteCredit() {
   return (
-    <footer className="tr-on-dark relative z-10 border-t border-white/[0.07] bg-tr-ink" role="contentinfo">
+    <footer
+      className="tr-on-dark relative z-10 border-t border-white/[0.07] bg-tr-ink"
+      role="contentinfo"
+    >
       <div className="tr-shell py-6 text-center">
         <CreditText />
       </div>
